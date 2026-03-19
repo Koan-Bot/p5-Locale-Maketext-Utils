@@ -162,6 +162,8 @@ Tip: If you’re doing a single word(e.g. to indicate an action is happening) yo
 
     'Loading[output,nbsp]…' # visually explicit
 
+Note: This format still fits within the CLDR final pattern C<{0}…> — the non-break-space is simply part of C<{0}> (the content slot), not a deviation from the pattern.
+
 =head1 possible violations
 
 None
