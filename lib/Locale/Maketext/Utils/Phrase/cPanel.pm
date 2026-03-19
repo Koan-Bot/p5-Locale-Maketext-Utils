@@ -12,6 +12,7 @@ use base 'Locale::Maketext::Utils::Phrase::Norm';
 use Locale::Maketext::Utils::Mock ();
 Locale::Maketext::Utils::Mock->create_method(
     {
+        'local_datetime'             => undef,
         'output_cpanel_error'        => undef,
         'get_locale_name_or_nothing' => undef,
         'get_locale_name'            => undef,
