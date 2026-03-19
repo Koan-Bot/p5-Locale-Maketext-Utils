@@ -13,8 +13,14 @@ sub normalize_maketext_string {
 
     # entires phrase is bracket notation
     if ( Locale::Maketext::Utils::Phrase::struct_is_entirely_bracket_notation($struct) ) {
-        ${$string_sr} .= "[comment,does this phrase really need to be entirely bracket notation?]";
-        $filter->add_warning('Entire phrase is bracket notation, is there a better way in this case?');
+        if ( $struct->[0]{'type'} eq 'meth' ) {
+            ${$string_sr} .= "[comment,entire phrase is non-translatable bracket notation!]";
+            $filter->add_violation('Entire phrase is non-translatable bracket notation');
+        }
+        else {
+            ${$string_sr} .= "[comment,does this phrase really need to be entirely bracket notation?]";
+            $filter->add_warning('Entire phrase is bracket notation, is there a better way in this case?');
+        }
     }
 
     my $idx           = -1;
@@ -115,7 +121,21 @@ These are warnings only and are meant to help point out things that typically ar
 
 =head1 possible violations
 
-None
+=over 4
+
+=item Entire phrase is non-translatable bracket notation
+
+This will append ‘[comment,entire phrase is non-translatable bracket notation!]’ to the phrase.
+
+When the entire phrase consists of a single bracket notation call that the translator cannot change (e.g. C<asis>, C<comment>, C<numf>, C<datetime> with non-translatable format, etc.), there is nothing for the translator to do. Use the underlying method directly instead.
+
+For example:
+
+    $lh->maketext(‘[asis,Whatever]’);     # → just use ‘Whatever’
+    $lh->maketext(‘[numf,_1]’, $n);       # → $lh->numf($n)
+    $lh->maketext(‘[comment,internal]’);  # → remove entirely
+
+=back
 
 =head1 possible warnings
 
@@ -123,42 +143,32 @@ None
 
 =item Entire phrase is bracket notation, is there a better way in this case?
 
-This will append '[comment,does this phrase really need to be entirely bracket notation?]' to the phrase.
+This will append ‘[comment,does this phrase really need to be entirely bracket notation?]’ to the phrase.
 
-The idea behind it is that a phrase that is entirely bracket notation is a sure sign that it needs done differently.
+This fires when the entire phrase is a single bracket notation call that I<does> have translatable components (e.g. C<[output,strong,Whatever]>). While the translator can touch it, consider whether the decoration should be done outside the phrase.
 
 For example:
 
 =over 4
 
-=item method
-
-    $lh->maketext('[numf,_1]',$n);
-
-There is no need to translate that, it’d be the same in every locale!
-
-You would simply do this:
-
-    $lh->numf($n)
-
 =item overly complex
 
-    $lh->maketext('[boolean,_1,Your foo has been installed.,Your foo has been uninstalled.]',$is_install);
+    $lh->maketext(‘[boolean,_1,Your foo has been installed.,Your foo has been uninstalled.]’,$is_install);
 
-Unnecessarily difficult to read/work with and without benefit. You can't use any other bracket notation. You can probably spot other issues too.
+Unnecessarily difficult to read/work with and without benefit. You can’t use any other bracket notation. You can probably spot other issues too.
 
 Depending on the situation you might do either of these:
 
     if ($is_install) {
-        $lh->maketext('Your foo has been installed.');
+        $lh->maketext(‘Your foo has been installed.’);
     }
     else {
-        $lh->maketext('Your foo has been uninstalled.');
+        $lh->maketext(‘Your foo has been uninstalled.’);
     }
 
 or if you prefer to keep the variant–pair as one unit:
 
-    $lh->maketext('Your foo has been [boolean,_1,installed,uninstalled].',$is_install);
+    $lh->maketext(‘Your foo has been [boolean,_1,installed,uninstalled].’,$is_install);
 
 =back
 

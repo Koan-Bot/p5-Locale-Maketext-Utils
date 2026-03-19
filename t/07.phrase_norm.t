@@ -1,4 +1,4 @@
-use Test::More tests => 650 + 1;
+use Test::More tests => 682 + 1;
 use Test::NoWarnings;    # + 1
 
 BEGIN {
@@ -285,15 +285,40 @@ run_32_tests(
     );
 }
 
-# all phrase:
+# all phrase: non-translatable (meth type) → violation
 run_32_tests(
     'filter_name'    => 'Consider',
     'filter_pos'     => 8,
     'original'       => '[comment,this is a an “all BN” phrase]',
-    'modified'       => '[comment,this is a an “all BN” phrase][comment,does this phrase really need to be entirely bracket notation?]',
+    'modified'       => '[comment,this is a an “all BN” phrase][comment,entire phrase is non-translatable bracket notation!]',
+    'all_violations' => {
+        'special' => [
+            'Entire phrase is non-translatable bracket notation',
+        ],
+        'default' => undef,    # undef means “same as special”
+    },
+    'all_warnings' => {
+        'special' => [],
+        'default' => undef,
+    },
+    'filter_violations' => undef,    # undef means “same as all_violations”
+    'filter_warnings'   => undef,    # undef means “same as all_warnings”
+    'return_value'      => {
+        'special' => [ 0, 1,                             0, 1 ],
+        'default' => undef, # undef means “same as special”
+    },
+    'diag' => 0,
+);
+
+# all phrase: has translatable parts (basic type) → still a warning
+run_32_tests(
+    'filter_name'    => 'Consider',
+    'filter_pos'     => 8,
+    'original'       => '[output,strong,Whatever]',
+    'modified'       => '[output,strong,Whatever][comment,does this phrase really need to be entirely bracket notation?]',
     'all_violations' => {
         'special' => [],
-        'default' => undef,    # undef means "same as special"
+        'default' => undef,    # undef means “same as special”
     },
     'all_warnings' => {
         'default' => [
@@ -301,11 +326,11 @@ run_32_tests(
         ],
         'special' => undef,
     },
-    'filter_violations' => undef,    # undef means "same as all_violations"
-    'filter_warnings'   => undef,    # undef means "same as all_warnings"
+    'filter_violations' => undef,    # undef means “same as all_violations”
+    'filter_warnings'   => undef,    # undef means “same as all_warnings”
     'return_value'      => {
         'special' => [ -1, 0,                             1, 1 ],
-        'default' => undef, # undef means "same as special"
+        'default' => undef, # undef means “same as special”
     },
     'get_status_is_warnings' => 1,
     'diag'                   => 0,
