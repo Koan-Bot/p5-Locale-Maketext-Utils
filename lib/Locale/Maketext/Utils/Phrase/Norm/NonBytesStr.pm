@@ -39,8 +39,8 @@ sub normalize_maketext_string {
         $filter->add_violation('unicode code point notation (visual notation style)');    # TODO: [output,codepoint,NNNN]
     }
 
-    # UxNNNN…
-    if ( ${$string_sr} =~ s/([Uu]x[0-9a-fA-F]+)/[comment,unicode notation “$1”]/g ) {
+    # UxNNNN… (use negative lookbehind to avoid matching inside words like “deluxe”)
+    if ( ${$string_sr} =~ s/(?<!\w)([Uu]x[0-9a-fA-F]+)/[comment,unicode notation “$1”]/g ) {
         $filter->add_violation('unicode code point notation (visual notation type 2 style)');    # TODO: [output,codepoint,NNNN]
     }
 

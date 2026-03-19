@@ -1,4 +1,4 @@
-use Test::More tests => 650 + 1;
+use Test::More tests => 654 + 1;
 use Test::NoWarnings;    # + 1
 
 BEGIN {
@@ -588,6 +588,16 @@ is( $esc_filt_res->get_aggregate_result(), 'I am \x{263A}.', 'Escapes–leaves \
 
 my $norm_res = $norm->normalize('I have escaped \\" do you?');
 is( $norm_res->get_aggregate_result(), 'I have escaped [comment,escaped sequence “~[output,quot~]”] do you?', 'Escapes–detects and BN escapes previosuly aggregated escaped markup characters.' );
+
+# No false positive for words containing "ux" followed by hex chars (e.g. "deluxe" has "uxe" where "e" is a hex digit)
+{
+    my $nbs = Locale::Maketext::Utils::Phrase::Norm->new_source( 'NonBytesStr', { 'run_extra_filters' => 1, 'skip_defaults_when_given_filters' => 1 } );
+    my $nbs_res = $nbs->normalize('I bought a deluxe package.');
+    ok( $nbs_res->get_status(),             "NonBytesStr: no false positive for 'deluxe': get_status()" );
+    ok( !$nbs_res->filters_modify_string(), "NonBytesStr: no false positive for 'deluxe': filters_modify_string()" );
+    is( $nbs_res->get_warning_count(),   0, "NonBytesStr: no false positive for 'deluxe': get_warning_count()" );
+    is( $nbs_res->get_violation_count(), 0, "NonBytesStr: no false positive for 'deluxe': get_violation_count()" );
+}
 
 # No violations or warnings
 my $valid = $norm->normalize('Hello World');
