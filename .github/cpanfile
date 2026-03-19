@@ -1,0 +1,15 @@
+requires 'Locale::Maketext', '1.23';
+requires 'Locales', '0.32';
+requires 'DateTime';
+requires 'Net::IDN::Encode', '2.005';
+requires 'IO::Interactive::Tiny';
+requires 'Web::Detect', '0.04';
+requires 'Module::Want';
+requires 'Encode';
+
+on 'test' => sub {
+    requires 'Test::More';
+    requires 'Test::Carp';
+    requires 'Test::Warn';
+    requires 'Test::NoWarnings';
+};
