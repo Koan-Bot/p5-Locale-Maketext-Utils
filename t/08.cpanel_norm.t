@@ -1,4 +1,4 @@
-use Test::More tests => 618 + 1;
+use Test::More tests => 618 + 8 + 1;
 use Test::NoWarnings;    # + 1
 
 BEGIN {
@@ -555,6 +555,20 @@ ok( $norm_filt_n_res->get_status(),             "norm: Compiles.pm w/ existing B
 ok( !$norm_filt_n_res->filters_modify_string(), "norm: Compiles.pm w/ existing BN method (more than 1 arg): RES filters_modify_string()" );
 is( $norm_filt_n_res->get_warning_count(),   0, "norm: Compiles.pm w/ existing BN method (more than 1 arg): RES get_warning_count()" );
 is( $norm_filt_n_res->get_violation_count(), 0, "norm: Compiles.pm w/ existing BN method (more than 1 arg): RES get_violation_count()" );
+
+# local_datetime cPanel-specific BN method (issue #5)
+my $comp_filt_ld = Locale::Maketext::Utils::Phrase::cPanel->new_source( 'Compiles', { 'run_extra_filters' => 1, 'skip_defaults_when_given_filters' => 1 } );
+my $comp_filt_ld_res = $comp_filt_ld->normalize('Today is [local_datetime,_1].');
+ok( $comp_filt_ld_res->get_status(),             "spec: Compiles.pm w/ local_datetime BN method: RES get_status()" );
+ok( !$comp_filt_ld_res->filters_modify_string(), "spec: Compiles.pm w/ local_datetime BN method: RES filters_modify_string()" );
+is( $comp_filt_ld_res->get_warning_count(),   0, "spec: Compiles.pm w/ local_datetime BN method: RES get_warning_count()" );
+is( $comp_filt_ld_res->get_violation_count(), 0, "spec: Compiles.pm w/ local_datetime BN method: RES get_violation_count()" );
+
+my $norm_comp_filt_ld_res = $norm->normalize('Today is [local_datetime,_1].');
+ok( $norm_comp_filt_ld_res->get_status(),             "norm: Compiles w/ local_datetime BN method: RES get_status()" );
+ok( !$norm_comp_filt_ld_res->filters_modify_string(), "norm: Compiles w/ local_datetime BN method: RES filters_modify_string()" );
+is( $norm_comp_filt_ld_res->get_warning_count(),   0, "norm: Compiles w/ local_datetime BN method: RES get_warning_count()" );
+is( $norm_comp_filt_ld_res->get_violation_count(), 0, "norm: Compiles w/ local_datetime BN method: RES get_violation_count()" );
 
 # escapes special cases
 my $esc_filt = Locale::Maketext::Utils::Phrase::cPanel->new_source( 'Escapes', { 'run_extra_filters' => 1, 'skip_defaults_when_given_filters' => 1 } );
