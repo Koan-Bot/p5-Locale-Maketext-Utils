@@ -297,6 +297,7 @@ sub get_violations {
 
 sub get_warnings {
     return if !@{ $_[0]->{'warnings'} };
+    return if @{ $_[0]->{'violations'} };    # when both exist, only report violations (rt#2)
     return $_[0]->{'warnings'};
 }
 
@@ -590,9 +591,12 @@ If there are no violations it returns false.
 
 =head4 get_warnings()
 
-Return an array ref of violations added via add_warning().
+Return an array ref of warnings added via add_warning().
 
 If there are no warnings it returns false.
+
+Also returns false if the filter has violations, since when a filter triggers both
+warnings and violations only the violations are reported (see GitHub issue #2).
 
 =head4 get_warning_count()
 
