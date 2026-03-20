@@ -77,10 +77,7 @@ run_32_tests(
     },
     'all_warnings' => {
         'special' => [],
-        'default' => [
-            'consider if, instead of using a straight apostrophe, using ‘’ for single quoting and ’ for an apostrophe is the right thing here (i.e. instead of bracket notation)',
-            'consider if, instead of using straight double quotes, using “” is the right thing here (i.e. instead of bracket notation)',
-        ],
+        'default' => [],    # warnings from Markup suppressed when violations exist (rt#2)
     },
     'filter_violations' => {
         'special' => [
@@ -159,25 +156,18 @@ run_32_tests(
         'default' => undef,    # undef means "same as special"
     },
     'all_warnings' => {
-        'default' => [
-            'consider if, instead of using a straight apostrophe, using ‘’ for single quoting and ’ for an apostrophe is the right thing here (i.e. instead of bracket notation)',
-            'consider if, instead of using straight double quotes, using “” is the right thing here (i.e. instead of bracket notation)',
-        ],
+        'default' => [],    # suppressed: warnings hidden when violations exist (rt#2)
         'special' => undef,    # undef means "same as default"
     },
     'filter_violations' => undef,    # undef means "same as all_violations"
     'filter_warnings'   => {
-        'default' => [
-            'consider if, instead of using a straight apostrophe, using ‘’ for single quoting and ’ for an apostrophe is the right thing here (i.e. instead of bracket notation)',
-            'consider if, instead of using straight double quotes, using “” is the right thing here (i.e. instead of bracket notation)',
-        ],
+        'default' => [],    # suppressed: warnings hidden when violations exist (rt#2)
         'special' => undef,          # undef means "same as default"
     },
     'return_value' => {
-        'special' => [ 0, 1,                             2, 1 ],
+        'special' => [ 0, 1,                             0, 1 ],
         'default' => undef, # undef means "same as special"
-    },
-    'diag' => 0,
+    },'diag' => 0,
 );
 {
     my $ell = Locale::Maketext::Utils::Phrase::Norm->new_source( 'Ellipsis', { 'run_extra_filters' => 1, 'skip_defaults_when_given_filters' => 1 } );
