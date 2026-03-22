@@ -1,4 +1,4 @@
-use Test::More tests => 682 + 1;
+use Test::More tests => 686 + 1;
 use Test::NoWarnings;    # + 1
 
 BEGIN {
@@ -619,6 +619,13 @@ ok( $valid->get_status(),             "valid end …: RES get_status()" );
 ok( !$valid->filters_modify_string(), "valid end …: RES filters_modify_string()" );
 is( $valid->get_warning_count(),   0, "valid end …: RES get_warning_count()" );
 is( $valid->get_violation_count(), 0, "valid end …: RES get_violation_count()" );
+
+# [output,url] with no URL argument should not trigger uninitialized warnings
+$valid = $norm->normalize("Click [output,url] here.");
+ok( $valid->get_status(),             "output,url no args: RES get_status()" );
+ok( !$valid->filters_modify_string(), "output,url no args: RES filters_modify_string()" );
+is( $valid->get_warning_count(),   0, "output,url no args: RES get_warning_count()" );
+is( $valid->get_violation_count(), 0, "output,url no args: RES get_violation_count()" );
 
 # specific case test #
 my %test_case = (

@@ -62,7 +62,7 @@ sub normalize_maketext_string {
         }
 
         # Do not hardcode URL in [output,url]:
-        if ( $piece->{'list'}[0] eq 'output' && $piece->{'list'}[1] eq 'url' ) {
+        if ( $piece->{'list'}[0] eq 'output' && $piece->{'list'}[1] eq 'url' && @{ $piece->{'list'} } > 2 ) {
             if ( $piece->{'list'}[2] !~ m/\A$bn_var_rexep\z/ ) {
                 my $last_idx_bn = @{ $piece->{'list'} } - 1;
                 my $url         = $piece->{'list'}[2];
