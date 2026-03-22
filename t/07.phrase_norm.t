@@ -1,4 +1,4 @@
-use Test::More tests => 650 + 1;
+use Test::More tests => 666 + 1;
 use Test::NoWarnings;    # + 1
 
 BEGIN {
@@ -604,6 +604,21 @@ ok( $valid->get_status(),             "valid end …: RES get_status()" );
 ok( !$valid->filters_modify_string(), "valid end …: RES filters_modify_string()" );
 is( $valid->get_warning_count(),   0, "valid end …: RES get_warning_count()" );
 is( $valid->get_violation_count(), 0, "valid end …: RES get_violation_count()" );
+
+# GitHub #8: words containing Ux pattern should not false-positive as unicode notation
+my %ux_false_positive_case = (
+    "This is a deluxe suite."       => "deluxe contains uxe",
+    "The tuxedo was black."         => "tuxedo contains uxe",
+    "Luxembourg is in Europe."      => "Luxembourg contains uxe",
+    "A luxurious bed and breakfast." => "luxurious contains uxa-f",
+);
+for my $str ( sort keys %ux_false_positive_case ) {
+    $valid = $norm->normalize($str);
+    ok( $valid->get_status(),             "no false positive ($ux_false_positive_case{$str}): RES get_status()" );
+    ok( !$valid->filters_modify_string(), "no false positive ($ux_false_positive_case{$str}): RES filters_modify_string()" );
+    is( $valid->get_warning_count(),   0, "no false positive ($ux_false_positive_case{$str}): RES get_warning_count()" );
+    is( $valid->get_violation_count(), 0, "no false positive ($ux_false_positive_case{$str}): RES get_violation_count()" );
+}
 
 # specific case test #
 my %test_case = (
