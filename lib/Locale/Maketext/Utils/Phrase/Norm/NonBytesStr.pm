@@ -40,7 +40,7 @@ sub normalize_maketext_string {
     }
 
     # UxNNNN…
-    if ( ${$string_sr} =~ s/([Uu]x[0-9a-fA-F]+)/[comment,unicode notation “$1”]/g ) {
+    if ( ${$string_sr} =~ s/(?<![a-zA-Z])([Uu]x[0-9a-fA-F]+)/[comment,unicode notation “$1”]/g ) {
         $filter->add_violation('unicode code point notation (visual notation type 2 style)');    # TODO: [output,codepoint,NNNN]
     }
 

@@ -1,4 +1,4 @@
-use Test::More tests => 650 + 1;
+use Test::More tests => 652 + 1;
 use Test::NoWarnings;    # + 1
 
 BEGIN {
@@ -760,4 +760,12 @@ sub run_32_tests {
     }
 
     $norm->delete_cache();
+}
+
+# GH #8: "deluxe" should not trigger false positive for UxNNNN notation
+{
+    my $nbs = Locale::Maketext::Utils::Phrase::Norm->new_source( 'NonBytesStr', { 'run_extra_filters' => 1, 'skip_defaults_when_given_filters' => 1 } );
+    my $res = $nbs->normalize('This is a deluxe feature.');
+    is( $res->get_aggregate_result(), 'This is a deluxe feature.', 'GH #8: "deluxe" not modified by NonBytesStr filter' );
+    is( $res->get_violation_count(), 0, 'GH #8: "deluxe" triggers no violations' );
 }
