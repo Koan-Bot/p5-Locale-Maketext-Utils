@@ -182,6 +182,30 @@ my %bn_cont = (
             'acronym',
         )
     ),
+
+    # Incomplete bracket notation: missing text arg should not warn
+    (
+        map {
+            (
+                "output,$_" => {
+                    'split' => [ 'output', $_ ],
+                    'type'  => 'basic',
+                },
+            )
+        } ( 'strong', 'em', 'underline', 'img', 'abbr', 'acronym' )
+    ),
+
+    # Incomplete img/abbr/acronym: only one text arg instead of two
+    (
+        map {
+            (
+                "output,$_,_1" => {
+                    'split' => [ 'output', $_, '_1' ],
+                    'type'  => 'basic',
+                },
+            )
+        } ( 'img', 'abbr', 'acronym' )
+    ),
 );
 
 plan tests => ( ( keys %bn_cont ) * 2 );
