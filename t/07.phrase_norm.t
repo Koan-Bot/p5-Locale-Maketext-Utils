@@ -1,4 +1,4 @@
-use Test::More tests => 686 + 1;
+use Test::More tests => 690 + 1;
 use Test::NoWarnings;    # + 1
 
 BEGIN {
@@ -634,6 +634,7 @@ my %test_case = (
     'X ([_1]) Y.'                   => 'parens BV',
     'X (Y [_1]) Z.'                 => 'parens end BV',
     'X ([_1] Y) Z.'                 => 'parens start BV',
+    'This is a deluxe feature.'     => 'no false positive on deluxe (GH #8)',
 );
 for my $str ( sort keys %test_case ) {
     $valid = $norm->normalize($str);
