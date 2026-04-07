@@ -99,7 +99,7 @@ Note that HTML Entities are not addressed here since the unicode notation as wel
 
 =over 4
 
-=item non-bytes string (perl)'
+=item non-bytes string (perl)
 
 This means you have something like \x{NNNN} and need to use the character itself instead.
 
@@ -111,7 +111,7 @@ This means you have something like \N{…} and need to use the character itself 
 
 These will be turned into ‘[comment,charnames.pm type string “\N{…}”]’ so you can find them visually.
 
-=item unicode code point notation (C/C++/Java style)'
+=item unicode code point notation (C/C++/Java style)
 
 This means you have something like \uNNNN and need to use the character itself instead.
 
@@ -123,23 +123,23 @@ This means you have something like U'NNNN' and need to use the character itself 
 
 These will be turned into ‘[comment,unicode notation “U'NNNN'”]’ (where NNNN is the Unicode code point) so you can find them visually.
 
-=item unicode code point notation (visual notation style)'
+=item unicode code point notation (visual notation style)
 
 This means you have something like U+NNNN and need to use the character itself instead.
 
-These will be turned into ‘[comment,non bytes unicode string “U+NNNN]’ (where NNNN is the Unicode code point) so you can find them visually.
+These will be turned into ‘[comment,unicode notation “U+NNNN”]’ (where NNNN is the Unicode code point) so you can find them visually.
 
-=item unicode code point notation (visual notation type 2 style)'
+=item unicode code point notation (visual notation type 2 style)
 
 This means you have something like UxNNNN and need to use the character itself instead.
 
-These will be turned into ‘[comment,non bytes unicode string “UxNNNN]’ (where NNNN is the Unicode code point) so you can find them visually.
+These will be turned into ‘[comment,unicode notation “UxNNNN”]’ (where NNNN is the Unicode code point) so you can find them visually.
 
 =item unicode code point notation (Python style)
 
 This means you have something like u"\uNNNN" and need to use the character itself instead.
 
-These will be turned into ‘[comment,non bytes unicode string “u"\uNNNN"”]’ (where NNNN is the Unicode code point) so you can find them visually.
+These will be turned into ‘[comment,unicode notation “u”\uNNNN””]’ (where NNNN is the Unicode code point) so you can find them visually.
 
 =back
 
