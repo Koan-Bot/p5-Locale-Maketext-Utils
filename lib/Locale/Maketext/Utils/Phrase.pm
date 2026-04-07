@@ -89,7 +89,7 @@ sub phrase2struct {
         }
     }
 
-    return if !@struct;
+    Carp::croak("Unbalanced bracket: “$phrase”") if !@struct;
 
     # if the structure rebuilds differently it means unbalanced [ or ] existed in $phrase that were masked out in @struct
     if ( struct2phrase( \@struct ) ne $phrase ) {

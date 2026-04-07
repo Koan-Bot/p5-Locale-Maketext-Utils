@@ -158,6 +158,24 @@ my %tests = (
         'is_entirely_bracket_notation' => 0,
         'unbalanced_bracket'           => 1,
     },
+    '[' => {
+        'name'                         => 'lone left bracket',
+        'has_bracket_notation'         => 0,
+        'is_entirely_bracket_notation' => 0,
+        'unbalanced_bracket'           => 1,
+    },
+    ']' => {
+        'name'                         => 'lone right bracket',
+        'has_bracket_notation'         => 0,
+        'is_entirely_bracket_notation' => 0,
+        'unbalanced_bracket'           => 1,
+    },
+    '][' => {
+        'name'                         => 'reversed brackets',
+        'has_bracket_notation'         => 0,
+        'is_entirely_bracket_notation' => 0,
+        'unbalanced_bracket'           => 1,
+    },
 );
 
 plan tests => ( ( keys %tests ) * 6 );
