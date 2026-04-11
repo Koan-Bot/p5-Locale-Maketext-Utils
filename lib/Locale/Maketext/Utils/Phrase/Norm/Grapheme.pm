@@ -8,7 +8,7 @@ sub normalize_maketext_string {
 
     my $string_sr = $filter->get_string_sr();
 
-    if ( ${$string_sr} =~ s/((?:\\x[0-9a-fA-F]{2})+)/[comment,grapheme “$1”]/ ) {
+    if ( ${$string_sr} =~ s/((?:\\x[0-9a-fA-F]{2})+)/[comment,grapheme “$1”]/g ) {
         $filter->add_violation('Contains grapheme notation');
     }
 
@@ -53,6 +53,8 @@ A sequence of \xe2\x98\xba\xe2\x80\xa6 will be replaced w/ [comment,grapheme “
 
 None
 
-=head1 Entire filter only runs under extra filter
+=head1 Filter inclusion
 
-See L<Locale::Maketext::Utils::Phrase::Norm/extra filters> for more details.
+This filter is part of the default filter list and always runs.
+
+See L<Locale::Maketext::Utils::Phrase::Norm> for more details on filter configuration.

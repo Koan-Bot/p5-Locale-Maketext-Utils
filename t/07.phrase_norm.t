@@ -1,4 +1,4 @@
-use Test::More tests => 650 + 1;
+use Test::More tests => 651 + 1;
 use Test::NoWarnings;    # + 1
 
 BEGIN {
@@ -654,6 +654,13 @@ ok( !$is_title_case->('Last login from'),                            'title case
     $norm->normalize('Y[_1]');      # uninit value $after
     warn "foo\n";
     is_deeply( \@w, [ ["foo\n"] ], 'uninit value $begin/$end does not happen' );
+}
+
+{
+    # Test that multiple separated grapheme sequences are all detected (requires /g flag)
+    my $grapheme_norm = Locale::Maketext::Utils::Phrase::Norm->new_source( 'Grapheme', { 'run_extra_filters' => 1, 'skip_defaults_when_given_filters' => 1 } );
+    my $result = $grapheme_norm->normalize('A \xe2\x98\xba B \xe2\x80\xa6 C.');
+    is( $result->get_aggregate_result(), 'A [comment,grapheme “\xe2\x98\xba”] B [comment,grapheme “\xe2\x80\xa6”] C.', 'multiple grapheme sequences all replaced' );
 }
 
 #################
