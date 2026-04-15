@@ -882,18 +882,25 @@ sub is_future {
         }
         $current_type ||= 'hour';
 
-        if ( $current_type eq 'day' ) {
+        my $now = DateTime->now( 'time_zone' => $dt->time_zone() );
 
-            # TODO implement
+        if ( $current_type eq 'day' ) {
+            if ( $dt->year() == $now->year() && $dt->month() == $now->month() && $dt->day() == $now->day() ) {
+                return $current;
+            }
         }
         elsif ( $current_type eq 'minute' ) {
-
-            # TODO implement
+            if ( $dt->clone()->truncate( 'to' => 'minute' )->epoch() == $now->clone()->truncate( 'to' => 'minute' )->epoch() ) {
+                return $current;
+            }
         }
         else {
-
-            # TODO implement
+            if ( $dt->clone()->truncate( 'to' => 'hour' )->epoch() == $now->clone()->truncate( 'to' => 'hour' )->epoch() ) {
+                return $current;
+            }
         }
+
+        $dt = $dt->epoch();
     }
 
     return ref $dt ? $dt->epoch() : $dt > time() ? $future : $past;
