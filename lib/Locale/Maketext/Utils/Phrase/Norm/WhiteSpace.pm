@@ -48,7 +48,7 @@ sub normalize_maketext_string {
     }
 
     # collapse internal white space into a single space
-    if ( ${$string_sr} =~ s/$space_and_no_break_space{2,}/ /xms ) {
+    if ( ${$string_sr} =~ s/$space_and_no_break_space{2,}/ /xmsg ) {
         $filter->add_violation('Multiple internal white space');
     }
 

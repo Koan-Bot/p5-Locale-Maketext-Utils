@@ -1,4 +1,4 @@
-use Test::More tests => 650 + 1;
+use Test::More tests => 652 + 1;
 use Test::NoWarnings;    # + 1
 
 BEGIN {
@@ -46,6 +46,14 @@ our %global_filter_warnings = (
         },
         'diag' => 0,
     );
+}
+
+# Regression: WhiteSpace filter must collapse ALL runs of multiple spaces, not just the first
+{
+    my $ws_only = Locale::Maketext::Utils::Phrase::Norm->new_source( 'WhiteSpace', { 'run_extra_filters' => 1, 'skip_defaults_when_given_filters' => 1 } );
+    my $res = $ws_only->normalize("Hello  world  foo.");
+    is( $res->get_aggregate_result(), "Hello world foo.", "WhiteSpace: multiple groups of double-spaces all collapsed" );
+    is( $res->get_violation_count(), 1, "WhiteSpace: one 'Multiple internal white space' violation" );
 }
 
 run_32_tests(
