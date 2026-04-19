@@ -244,7 +244,7 @@ sub get_orig_str {
 }
 
 sub get_aggregate_result {
-    return $_[0]->{'aggregate_result'} || $_[0]->{'orig_str'};
+    return defined $_[0]->{'aggregate_result'} ? $_[0]->{'aggregate_result'} : $_[0]->{'orig_str'};
 }
 
 sub filters_modify_string {

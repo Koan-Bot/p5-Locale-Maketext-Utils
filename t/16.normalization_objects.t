@@ -1,4 +1,4 @@
-use Test::More tests => 30;
+use Test::More tests => 33;
 use Test::Warn;
 
 use Locale::Maketext::Utils::Phrase::Norm;
@@ -162,4 +162,18 @@ for my $ns (qw(Locale::Maketext::Utils::Phrase::Norm Locale::Maketext::Utils::Ph
         is_deeply( [ $obj->normalize( undef() ) ], [], 'normalize() with undef arg return;s' );
     }
     'You must pass a value to normalize()', 'normalize() with undef arg complains';
+}
+
+# get_aggregate_result() should return falsy aggregate values (empty string)
+# instead of silently falling back to orig_str
+{
+    my $ws_only = Locale::Maketext::Utils::Phrase::Norm->new_source(
+        'WhiteSpace',
+        { 'skip_defaults_when_given_filters' => 1 },
+    );
+
+    my $result = $ws_only->normalize(' ');
+    is( $result->get_orig_str(),        ' ', 'falsy aggregate: orig_str preserved' );
+    is( $result->get_aggregate_result(), '',  'falsy aggregate: empty string returned, not orig_str' );
+    ok( $result->filters_modify_string(),     'falsy aggregate: filters_modify_string is true' );
 }
