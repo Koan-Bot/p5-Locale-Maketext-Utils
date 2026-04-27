@@ -5,8 +5,8 @@ package Locale::Maketext::Utils;
 # use warnings;
 $Locale::Maketext::Utils::VERSION = '0.43';
 
-use Locale::Maketext 1.21 ();
-use Locales 0.26          ();
+use Locale::Maketext 1.23 ();
+use Locales 0.32          ();
 use Locales::DB::CharacterOrientation::Tiny ();
 use Locales::DB::LocaleDisplayPattern::Tiny ();
 
@@ -247,10 +247,8 @@ sub langtag_is_loadable {
     my ( $lh, $wants_tag ) = @_;
     $wants_tag = Locale::Maketext::language_tag($wants_tag);
 
-    # why doesn't this work ?
-    # no strict 'refs';
-    # my $tag_obj = ${ $lh->get_base_class() }->get_handle( $wants_tag );
-    my $tag_obj = eval $lh->get_base_class() . q{->get_handle( $wants_tag );};
+    my $base_class = $lh->get_base_class();
+    my $tag_obj    = $base_class->get_handle($wants_tag);
 
     my $has_tag = $tag_obj->language_tag();
     return $wants_tag eq $has_tag ? $tag_obj : 0;
