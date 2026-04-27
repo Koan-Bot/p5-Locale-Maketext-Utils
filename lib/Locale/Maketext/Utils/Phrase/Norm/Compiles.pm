@@ -38,7 +38,7 @@ sub normalize_maketext_string {
             my $full_func = $1;
             my ( $f, @c ) = reverse( split( /::/, $full_func ) );
             my $c = join( '::', reverse(@c) );
-            $error = "“$2” does not have a function “$1” in: $string";
+            $error = "“$c” does not have a function “$f” in: $string";
         }
 
         ${$string_sr} = "[comment,Bracket Notation Error: $error]";
