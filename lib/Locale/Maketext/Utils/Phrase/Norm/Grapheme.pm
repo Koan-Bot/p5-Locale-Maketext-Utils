@@ -53,6 +53,6 @@ A sequence of \xe2\x98\xba\xe2\x80\xa6 will be replaced w/ [comment,grapheme “
 
 None
 
-=head1 Entire filter only runs under extra filter
+=head1 Note
 
-See L<Locale::Maketext::Utils::Phrase::Norm/extra filters> for more details.
+This filter is part of the L<default filter list|Locale::Maketext::Utils::Phrase::Norm/DEFAULT FILTERS> and runs automatically.
