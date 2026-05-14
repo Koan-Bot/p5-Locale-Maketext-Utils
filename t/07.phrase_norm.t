@@ -1,4 +1,4 @@
-use Test::More tests => 650 + 1;
+use Test::More tests => 654 + 1;
 use Test::NoWarnings;    # + 1
 
 BEGIN {
@@ -589,8 +589,15 @@ is( $esc_filt_res->get_aggregate_result(), 'I am \x{263A}.', 'Escapes–leaves \
 my $norm_res = $norm->normalize('I have escaped \\" do you?');
 is( $norm_res->get_aggregate_result(), 'I have escaped [comment,escaped sequence “~[output,quot~]”] do you?', 'Escapes–detects and BN escapes previosuly aggregated escaped markup characters.' );
 
+# GH #8: Ux false positive on words like "deluxe"
+my $valid = $norm->normalize('The deluxe suite is available.');
+ok( $valid->get_status(),             "valid (no false positive on 'deluxe'): RES get_status()" );
+ok( !$valid->filters_modify_string(), "valid (no false positive on 'deluxe'): RES filters_modify_string()" );
+is( $valid->get_warning_count(),   0, "valid (no false positive on 'deluxe'): RES get_warning_count()" );
+is( $valid->get_violation_count(), 0, "valid (no false positive on 'deluxe'): RES get_violation_count()" );
+
 # No violations or warnings
-my $valid = $norm->normalize('Hello World');
+$valid = $norm->normalize('Hello World');
 ok( $valid->get_status(),             "valid: RES get_status()" );
 ok( !$valid->filters_modify_string(), "valid: RES filters_modify_string()" );
 is( $valid->get_warning_count(),   0, "valid: RES get_warning_count()" );
