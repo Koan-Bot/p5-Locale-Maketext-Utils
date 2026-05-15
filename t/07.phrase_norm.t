@@ -1,4 +1,4 @@
-use Test::More tests => 650 + 1;
+use Test::More tests => 653 + 1;
 use Test::NoWarnings;    # + 1
 
 BEGIN {
@@ -101,6 +101,23 @@ run_32_tests(
     },
     'diag' => 0,
 );
+
+# GH#8: Ensure words like "deluxe" don't false-positive on "visual notation type 2 style"
+{
+    my $nbs = Locale::Maketext::Utils::Phrase::Norm->new_source( 'NonBytesStr', { 'run_extra_filters' => 1, 'skip_defaults_when_given_filters' => 1 } );
+
+    for my $word (qw(deluxe faux_uxbridge Ux2020)) {
+        my $res  = $nbs->normalize("The $word thing.");
+        my $filt = $res->get_filter_results()->[0];
+
+        if ( $word eq 'Ux2020' ) {
+            ok( $filt->get_violation_count(), "NonBytesStr: '$word' triggers violation" );
+        }
+        else {
+            ok( !$filt->get_violation_count(), "NonBytesStr: '$word' does not false-positive (GH#8)" );
+        }
+    }
+}
 
 run_32_tests(
     'filter_name'    => 'Grapheme',
