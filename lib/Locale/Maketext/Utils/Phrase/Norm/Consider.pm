@@ -50,7 +50,7 @@ sub normalize_maketext_string {
                 or ( $before =~ m/(?:\x20|\xc2\xa0)$/         && $after =~ m/’s(?:\x20|\xc2\xa0|;.|,.|[\!\?\.\:])/ )    # … is an apostrophe-s (curly so its not markup!)
 
               ) {
-                ${$string_sr} =~ s/(\Q$bn\E)/“$1”/;
+                ${$string_sr} =~ s/(?<!“)(\Q$bn\E)(?!”)/“$1”/;
                 $has_bare++;
             }
         }

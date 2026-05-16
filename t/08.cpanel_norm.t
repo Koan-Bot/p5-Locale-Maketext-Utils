@@ -1,4 +1,4 @@
-use Test::More tests => 618 + 1;
+use Test::More tests => 650 + 1;
 use Test::NoWarnings;    # + 1
 
 BEGIN {
@@ -398,6 +398,35 @@ run_32_tests(
         'return_value'      => {
             'special' => [ -1, 0,                             1, 1 ],
             'default' => undef, # undef means "same as special"
+        },
+        'get_status_is_warnings' => 1,
+        'diag'                   => 0,
+    );
+}
+
+# Duplicate bare vars: same BN variable appearing multiple times should each be quoted once
+{
+    local $SIG{__WARN__} = sub { };
+    run_32_tests(
+        'filter_name'    => 'Consider',
+        'filter_pos'     => 8,
+        'original'       => 'X [_1] and [_1] there.',
+        'modified'       => 'X “[_1]” and “[_1]” there.',
+        'all_violations' => {
+            'special' => [],
+            'default' => undef,
+        },
+        'all_warnings' => {
+            'default' => [
+                'Bare variable can lead to ambiguous output',
+            ],
+            'special' => undef,
+        },
+        'filter_violations' => undef,
+        'filter_warnings'   => undef,
+        'return_value'      => {
+            'special' => [ -1, 0, 1, 1 ],
+            'default' => undef,
         },
         'get_status_is_warnings' => 1,
         'diag'                   => 0,
